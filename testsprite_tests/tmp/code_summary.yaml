@@ -1,0 +1,214 @@
+version: "2"
+type: frontend
+tech_stack:
+  - PHP 8.x
+  - Laravel 11
+  - Blade templating
+  - Vanilla CSS
+  - Nunito (Google Fonts)
+  - MySQL
+  - Laravel Herd (local dev server)
+routes:
+  - path: /
+    file: app/Http/Controllers/HomeController.php
+    auth_required: false
+    description: Homepage with carousel and Priangan regional cards
+  - path: /destinations
+    file: app/Http/Controllers/DestinationController.php
+    auth_required: false
+    description: Public list of tourist destinations
+  - path: /map
+    file: app/Http/Controllers/PageController.php
+    auth_required: false
+    description: Priangan map page
+  - path: /event
+    file: app/Http/Controllers/PageController.php
+    auth_required: false
+    description: Event and culture page
+  - path: /culinary
+    file: app/Http/Controllers/PageController.php
+    auth_required: false
+    description: Culinary page
+  - path: /login
+    file: app/Http/Controllers/Auth/LoginController.php
+    auth_required: false
+    description: User login page
+  - path: /register
+    file: app/Http/Controllers/Auth/RegisterController.php
+    auth_required: false
+    description: User registration page
+  - path: /admin
+    file: app/Http/Controllers/DestinationController.php
+    auth_required: true
+    description: Admin panel — destination management (requires is_admin middleware)
+  - path: /admin/create
+    file: app/Http/Controllers/DestinationController.php
+    auth_required: true
+    description: Create new destination (admin only)
+  - path: /admin/{id}/edit
+    file: app/Http/Controllers/DestinationController.php
+    auth_required: true
+    description: Edit existing destination (admin only)
+  - path: /profile
+    file: app/Http/Controllers/ProfileController.php
+    auth_required: true
+    description: User profile view and update
+features:
+  - name: Homepage
+    description: Landing page with hero carousel and regional Priangan cards
+    files:
+      - app/Http/Controllers/HomeController.php
+      - resources/views/home.blade.php
+    entry_route: /
+    user_interactions:
+      - View hero carousel
+      - Browse regional Priangan area cards
+      - Click navigation links
+    api_calls: []
+    auth_required: false
+
+  - name: Destination Listing
+    description: Public page listing all tourist destinations in Priangan
+    files:
+      - app/Http/Controllers/DestinationController.php
+      - resources/views/destinations/index.blade.php
+    entry_route: /destinations
+    user_interactions:
+      - Browse list of destinations
+      - View destination cards with images and descriptions
+    api_calls: []
+    auth_required: false
+
+  - name: User Registration
+    description: Allow new users to create an account
+    files:
+      - app/Http/Controllers/Auth/RegisterController.php
+      - resources/views/auth/register.blade.php
+    entry_route: /register
+    user_interactions:
+      - Fill in name field
+      - Fill in email field
+      - Fill in password field
+      - Fill in password confirmation field
+      - Click Register button
+      - See validation error messages on invalid input
+    api_calls:
+      - method: POST
+        endpoint: /register
+    auth_required: false
+
+  - name: User Login
+    description: Allow registered users to log in with email and password
+    files:
+      - app/Http/Controllers/Auth/LoginController.php
+      - resources/views/auth/login.blade.php
+    entry_route: /login
+    user_interactions:
+      - Fill in email field
+      - Fill in password field
+      - Click Login button
+      - See error message on invalid credentials
+      - Redirect to homepage on success
+    api_calls:
+      - method: POST
+        endpoint: /login
+    auth_required: false
+
+  - name: User Logout
+    description: Allow authenticated users to log out
+    files:
+      - app/Http/Controllers/Auth/LoginController.php
+    entry_route: /
+    user_interactions:
+      - Click profile dropdown in navbar
+      - Click Logout item
+    api_calls:
+      - method: POST
+        endpoint: /logout
+    auth_required: true
+
+  - name: Profile Management
+    description: Authenticated users can view and update their profile information and password
+    files:
+      - app/Http/Controllers/ProfileController.php
+      - resources/views/profile/show.blade.php
+    entry_route: /profile
+    user_interactions:
+      - View profile information
+      - Update name or email
+      - Change password
+      - Submit profile update form
+    api_calls:
+      - method: PATCH
+        endpoint: /profile
+      - method: PATCH
+        endpoint: /profile/password
+    auth_required: true
+
+  - name: Admin Destination Management
+    description: Admin users can create, edit, update, and delete destinations
+    files:
+      - app/Http/Controllers/DestinationController.php
+      - resources/views/admin/index.blade.php
+      - resources/views/admin/create.blade.php
+      - resources/views/admin/edit.blade.php
+    entry_route: /admin
+    user_interactions:
+      - View list of all destinations in admin table
+      - Click Create New Destination button
+      - Fill in destination form fields (name, description, region, image, etc.)
+      - Submit create form
+      - Click Edit on a destination
+      - Update destination form fields
+      - Submit edit form
+      - Click Delete on a destination
+      - Confirm deletion
+    api_calls:
+      - method: POST
+        endpoint: /admin
+      - method: PUT
+        endpoint: /admin/{id}
+      - method: DELETE
+        endpoint: /admin/{id}
+    auth_required: true
+
+  - name: Map Page
+    description: Static page displaying the Priangan regional map
+    files:
+      - app/Http/Controllers/PageController.php
+      - resources/views/pages/map.blade.php
+    entry_route: /map
+    user_interactions:
+      - View the Priangan map
+    api_calls: []
+    auth_required: false
+
+  - name: Event & Culture Page
+    description: Page displaying events and cultural information of Priangan
+    files:
+      - app/Http/Controllers/PageController.php
+      - resources/views/pages/event.blade.php
+    entry_route: /event
+    user_interactions:
+      - View events and cultural content
+    api_calls: []
+    auth_required: false
+
+  - name: Culinary Page
+    description: Page showcasing Priangan culinary specialties
+    files:
+      - app/Http/Controllers/PageController.php
+      - resources/views/pages/culinary.blade.php
+    entry_route: /culinary
+    user_interactions:
+      - View culinary content
+    api_calls: []
+    auth_required: false
+
+known_limitations:
+  - issue: Admin routes are protected by both 'auth' and 'is_admin' middleware; non-admin users will be redirected
+    location: routes/web.php
+    impact: Tests for admin features require an admin account to be seeded
+  - issue: Flash messages auto-fade after 3.5s using CSS animation only
+    location: resources/views/layouts/app.blade.php
+    impact: Automated tests must check for flash messages immediately after action

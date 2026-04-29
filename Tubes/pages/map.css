@@ -1,0 +1,51 @@
+/* ============================= GLOBAL ============================= */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; min-height: 100%; font-family: "Aileron", Helvetica, Arial, sans-serif; background: #ddd; }
+.page-article { display: flex; flex-direction: column; min-height: 100vh; }
+
+/* ============================= MAP INTERAKTIF ============================= */
+.map-wrapper {
+  display: flex;
+  justify-content: center; /* center horizontal */
+  align-items: center;     /* center vertical */
+  gap: 20px;
+  flex-wrap: wrap;
+  min-height: calc(100vh - 300px); /* sesuaikan supaya di tengah layar, kurangi carousel & padding */
+  padding: 20px;
+}
+
+.map-region {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: #004aad;
+  transition: transform .4s ease, box-shadow .4s ease;
+  cursor: pointer;
+}
+
+.map-region img {
+  width: 220px;
+  height: auto;
+  border-radius: 16px;
+  transition: transform .4s ease, filter .4s ease;
+}
+
+.map-region span {
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+.map-region:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.map-region:hover img {
+  transform: scale(1.08);
+  filter: brightness(0.8);
+}
+
+/* ============================= RESPONSIVE ============================= */
+@media (max-width: 768px) { .map-region img { width: 180px; } }
+@media (max-width: 480px) { .map-region img { width: 90%; } }

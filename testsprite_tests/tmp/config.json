@@ -1,0 +1,20 @@
+{
+  "status": "commited",
+  "type": "frontend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:80/F:\\LaravelHerd\\untuktest",
+  "loginUser": "testadmin@test.com",
+  "loginPassword": "password123",
+  "executionArgs": {
+    "projectName": "untuktest",
+    "projectPath": "F:\\LaravelHerd\\untuktest",
+    "testIds": [],
+    "additionalInstruction": "The app runs locally at http://untuktest.test via Laravel Herd. Use this URL as the base URL for all tests. The app is a Laravel 11 tourism web app for Priangan, West Java. Admin credentials may be needed for admin route tests - if no seeded admin exists, skip those tests gracefully. Test all public pages, auth flows (login/register/logout), and profile management.",
+    "serverMode": "production",
+    "envs": {
+      "API_KEY": "sk-user-k9m8LcbOI1n_nu3IOR9Jcdeow04fP5mvE1UVa8E9-lZfcr1oZ-H7iAYX-6qCmDu3hUoqz8kjeuHQOfRGYI6ubekW4VIKOBrwWvJRenbo3qy8UjX_TW2zhmHmy8Mx7qMe5qY"
+    }
+  },
+  "serverPort": 60323,
+  "proxy": "http://5e0d8a21-6c15-4cc0-ae57-b4272a8f1683:5SN3W994rBOQcU3ed1dycR8Mejxv29M5@tun.testsprite.com:8080"
+}

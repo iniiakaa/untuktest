@@ -1,0 +1,102 @@
+/* =============================
+   CSS RESET (AMAN)
+============================= */
+
+@font-face {
+  font-family: "Aileron";
+  src: url("fonts/Aileron-Light.otf") format("opentype");
+  font-weight: 300;
+}
+
+@font-face {
+  font-family: "Aileron";
+  src: url("fonts/Aileron-Regular.otf") format("opentype");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Aileron";
+  src: url("fonts/Aileron-SemiBoldItalic.otf") format("opentype");
+  font-weight: 600;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Aileron";
+  src: url("fonts/Aileron-Bold.otf") format("opentype");
+  font-weight: 700;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* =============================
+   ROOT
+============================= */
+
+html {
+  font-size: 16px; /* kunci skala */
+}
+
+body {
+  min-height: 100vh;
+  background: #e9e9e9;
+  font-family: "Aileron", Helvetica, Arial, sans-serif;
+  color: #000;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =============================
+   TEXT DEFAULT
+============================= */
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: inherit;
+}
+
+p {
+  line-height: 1.4;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* =============================
+   FORM RESET
+============================= */
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+/* =============================
+   MEDIA
+============================= */
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* =============================
+   LIST
+============================= */
+
+ul,
+ol {
+  list-style: none;
+}

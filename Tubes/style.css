@@ -1,0 +1,190 @@
+/* =============================
+   GLOBAL
+============================= */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 100%; height: 100%; font-family: "Aileron", Helvetica, Arial, sans-serif;
+  background: #ddd; overflow-x: hidden; overflow-y: auto;
+}
+.dashboard {
+  display: flex; flex-direction: column; min-height: 100vh; width: 100%;
+}
+
+/* =============================
+   CAROUSEL
+============================= */
+.carousel {
+  position: relative; 
+  width: 100%; 
+  height: 235px; /* atau 400px */
+  overflow: hidden;
+}
+
+.carousel-track {
+  display: flex; width: 300%; height: 100%; transition: transform .8s ease-in-out;
+}
+.carousel-item {
+  flex: 0 0 100%; height: 100%; background-size: cover; background-position: center;
+  position: relative; transition: transform .6s ease;
+}
+.carousel-item:hover { transform: scale(1.01); filter: brightness(1.1); }
+.carousel-item::after {
+  content: ""; position: absolute; inset: 0; background: rgba(0,0,0,0);
+  transition: background .4s ease;
+}
+.carousel-item:hover::after { background: rgba(0,0,0,0.25); }
+
+.carousel-item figcaption { position: absolute; inset: 0; pointer-events: none; }
+.carousel-item .text-wrapper-5 {
+  position: absolute; top: 12%; left: 1.6%; font-size: 58px;
+  font-weight: 700; color: #fff;
+}
+.carousel-item .text-wrapper-6 {
+  position: absolute; top: 43%; left: 1.7%; font-size: 22px; color: #fff;
+}
+.carousel-item:hover .text-wrapper-5 { transform: translateY(-8px) scale(1.05); }
+.carousel-item:hover .text-wrapper-6 { transform: translateY(-6px) scale(1.03); }
+
+.slide-1 { background-image: url("./img/Slide-Carousel.png"); }
+.slide-2 { background-image: url("./img/Slide-Carousel-2.png"); }
+.slide-3 { background-image: url("./img/Slide-Carousel-3.png"); }
+
+/* =============================
+   INTRO / ARTIKEL
+============================= */
+.lokasi-intro {
+  width: 90%; max-width: 819px; margin: 32px auto 19px; text-align: left;
+}
+.lokasi-intro-title {
+  font-size: 26px; font-weight: 700; color: #004aad;
+  margin-bottom: 13px; transition: transform .3s ease, color .3s ease;
+}
+.lokasi-intro-title:hover { transform: scale(1.1); cursor: default; }
+.lokasi-intro-text {
+  font-size: 14px; line-height: 1.28; color: #333;
+  transition: transform .3s ease, color .3s ease;
+}
+.lokasi-intro-text:hover { transform: scale(1.05); color: #646464; cursor: default; }
+
+/* =============================
+   ITEM CARD
+============================= */
+.lokasi-list {
+  margin: 40px auto 32px; display: flex; justify-content: center;
+  gap: 19px; flex-wrap: wrap;
+}
+.lokasi-card {
+  width: 224px; display: flex; flex-direction: column; align-items: center;
+  border-radius: 16px; cursor: pointer;
+  transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.lokasi-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 10px 25px rgba(0,0,0,.15);
+}
+
+.thumbnail {
+  width: 100%;
+  height: 176px;
+  border-radius: 16px 16px 0 0;
+  filter: brightness(0.3); /* 0.3 = lebih gelap */
+  transition: transform .6s ease, filter .6s ease;
+}
+
+.lokasi-card:hover .thumbnail {
+  transform: scale(1.08); filter: brightness(0.3);
+}
+
+.lokasi-title,
+.lokasi-subtitle {
+  transition: transform .4s ease, text-shadow .4s ease;
+}
+
+.lokasi-title {
+  font-size: 14px; margin: 10px 0 3px; font-weight: 500; color: #004aad;
+}
+
+.lokasi-subtitle {
+  font-size: 11px; margin-bottom: 13px; font-weight: 150; color: #646464;
+}
+
+.lokasi-card:hover .lokasi-title,
+.lokasi-card:hover .lokasi-subtitle {
+  transform: translateY(-3px) scale(1.03);
+  text-shadow: 1px 1px 3px rgba(0,0,0,.2);
+}
+
+/* =============================
+   PAGINATION
+============================= */
+.tes {
+  display: flex; justify-content: center; gap: 6px; margin-top: 13px;
+}
+.tes button {
+  width: 13px; height: 13px; border-radius: 50%; border: none; background: #999;
+}
+.tes button[aria-current="true"] { background: #004aad; }
+
+/* =============================
+   FOOTER
+============================= */
+.footer {
+  background: #d6d6d6; color: #919191; text-align: center;
+  padding: 13px 16px; font-size: 11px; font-family: "Nunito", sans-serif;
+}
+
+/* =============================
+   RESPONSIVE
+============================= */
+@media (max-width: 1280px) {
+  .carousel-item .text-wrapper-5 { font-size: 6vw; left: 3%; top: 12%; }
+  .carousel-item .text-wrapper-6 { font-size: 2.5vw; left: 3%; top: 42%; }
+}
+
+@media (max-width: 768px) {
+  .navbar { flex-direction: column; height: auto; padding: 8px 16px; }
+  .search-bar { width: 90%; margin: 8px 0; }
+  .nav-list { flex-direction: column; gap: 6px; align-items: center; }
+  .carousel-item .text-wrapper-5 { font-size: 8vw; left: 4%; top: 8%; }
+  .carousel-item .text-wrapper-6 { font-size: 4vw; left: 4%; top: 38%; }
+  .lokasi-card { width: 45%; }
+}
+
+@media (max-width: 480px) {
+  .lokasi-card { width: 90%; }
+  .lokasi-title { font-size: 12px; }
+  .lokasi-subtitle { font-size: 10px; }
+}
+
+/* ===========================================
+   🔧 FIX KONFLIK SEARCH HEADER VS DASHBOARD
+=========================================== */
+
+/* Dashboard search tetap transparan */
+.dashboard .search-bar input {
+  background: transparent !important;
+  opacity: 1;
+}
+
+/* Search header kotak putih */
+.navbar-search input[type="search"] {
+  width: 320px;
+  max-width: 90%;
+  height: 36px;
+  border-radius: 20px;
+  border: none;
+  background: #ffffff !important;
+  padding: 0 14px;
+  font-size: 14px;
+  color: #333;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.15);
+  transition: box-shadow .25s ease, transform .25s ease;
+}
+
+.navbar-search input[type="search"]:focus {
+  box-shadow: 0 0 0 2px rgba(0,74,173,0.4);
+  transform: scale(1.02);
+}
+
+

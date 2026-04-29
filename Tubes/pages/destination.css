@@ -1,0 +1,101 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    width: 100%;
+    min-height: 100%;
+    font-family: "Nunito", sans-serif;
+}
+
+/* ===== NAVBAR FIXED ===== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 85px;
+    background: #004aad;
+    z-index: 999;
+}
+
+/* ===== PAGE WRAPPER ===== */
+.page-destination {
+    padding-top: 140px; /* tinggi navbar + jarak */
+    min-height: 100vh;
+    background-image: url("../img/Background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    filter: brightness(0,6);
+    filter: blur(4);
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ===== ROUNDED WRAPPER ===== */
+.card-wrapper {
+    background: rgb(255, 255, 255); /* 85% opaque */
+    border-radius: 20px;
+    padding: 25px;
+}
+
+/* ===== GRID CARD ===== */
+.destinations-grid {
+    display: flex;
+    justify-content: center; /* horizontal */
+    align-items: center;     /* vertical */
+    min-height: 200px;       /* tinggi minimum supaya terlihat */
+    flex-wrap: wrap;         /* tetap wrap card jika ada */
+    gap: 28px;
+}
+
+/* ===== CARD INDIVIDU ===== */
+.card {
+    display: block;
+    background: rgb(255, 255, 255); /* 90% opaque */
+    border-radius: 16px;
+    overflow: hidden;
+    text-decoration: none;
+    color: #222;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.rectangle img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.text-wrapper {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 12px 15px 0;
+}
+
+.text-wrapper-2 {
+    font-size: 15px;
+    margin: 2px 15px 15px;
+    color: #555;
+}
+
+.empty {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 800;
+    color: #6e6d6d;
+    padding: 50px 0;
+}

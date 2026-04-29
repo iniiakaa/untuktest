@@ -1,0 +1,700 @@
+[
+  {
+    "id": "TC001",
+    "title": "Discover destinations from homepage search to detail view",
+    "description": "Verifies a visitor can search from the homepage, view filtered results, and open a destination detail page with key information shown.",
+    "category": "Homepage",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill a destination name query into the global search field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the search"
+      },
+      {
+        "type": "action",
+        "description": "Click a destination card from the filtered results"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify destination details are displayed including a destination name, region/wilayah, and an image"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC002",
+    "title": "Require login when opening admin dashboard directly",
+    "description": "A logged-out visitor attempting to access the admin dashboard is redirected to the login page.",
+    "category": "Admin Destination CRUD",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /admin"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user is redirected to the login page"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC003",
+    "title": "Create a destination as admin and see it in admin list",
+    "description": "An admin can create a new destination and then sees it listed in the admin destinations table.",
+    "category": "Admin Destination CRUD",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /admin"
+      },
+      {
+        "type": "action",
+        "description": "Click the control to add a new destination"
+      },
+      {
+        "type": "action",
+        "description": "Fill Test Destination A into the destination name field"
+      },
+      {
+        "type": "action",
+        "description": "Select a valid wilayah option"
+      },
+      {
+        "type": "action",
+        "description": "Fill a valid Google Maps link into the maps link field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the create destination form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the newly created destination appears in the admin destination list"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC004",
+    "title": "Browse destinations by regional category from homepage",
+    "description": "Verifies a visitor can filter destinations by selecting a regional category card and then open a destination detail from the filtered list.",
+    "category": "Homepage",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click a regional category card"
+      },
+      {
+        "type": "action",
+        "description": "Click a destination card from the filtered list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify destination details are displayed including a destination name and region/wilayah"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC005",
+    "title": "Navigate from destination detail to public catalog and paginate",
+    "description": "Verifies a visitor can reach the destinations catalog from discovery and use pagination to view another page of results.",
+    "category": "Homepage",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click a destination card"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to view all destinations"
+      },
+      {
+        "type": "action",
+        "description": "Click the pagination control to go to the next page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the destinations grid is displayed for a different page of results"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC006",
+    "title": "Require login when opening profile directly",
+    "description": "A logged-out visitor attempting to access the profile page is redirected to the login page.",
+    "category": "User Profile",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /profile"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user is redirected to the login page"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC007",
+    "title": "Open destination detail from featured destinations on homepage",
+    "description": "Verifies a visitor can open a destination detail page by selecting a destination from the homepage featured grid.",
+    "category": "Homepage",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Scroll to the featured destinations grid"
+      },
+      {
+        "type": "action",
+        "description": "Click a destination card in the featured grid"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify destination details are displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC008",
+    "title": "Edit an existing destination as admin",
+    "description": "An admin can edit a destination and then sees the updated destination reflected in the admin list.",
+    "category": "Admin Destination CRUD",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /admin"
+      },
+      {
+        "type": "action",
+        "description": "Click the control to add a new destination"
+      },
+      {
+        "type": "action",
+        "description": "Fill Test Destination To Edit into the destination name field"
+      },
+      {
+        "type": "action",
+        "description": "Select a valid wilayah option"
+      },
+      {
+        "type": "action",
+        "description": "Fill a valid Google Maps link into the maps link field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the create destination form"
+      },
+      {
+        "type": "action",
+        "description": "Open the edit view for the newly created destination"
+      },
+      {
+        "type": "action",
+        "description": "Fill Test Destination Edited into the destination name field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the update destination form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the edited destination appears in the admin destination list with the updated name"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC009",
+    "title": "Delete a destination as admin",
+    "description": "An admin can delete a destination and it is removed from the admin destination list.",
+    "category": "Admin Destination CRUD",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /admin"
+      },
+      {
+        "type": "action",
+        "description": "Click the control to add a new destination"
+      },
+      {
+        "type": "action",
+        "description": "Fill Test Destination To Delete into the destination name field"
+      },
+      {
+        "type": "action",
+        "description": "Select a valid wilayah option"
+      },
+      {
+        "type": "action",
+        "description": "Fill a valid Google Maps link into the maps link field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the create destination form"
+      },
+      {
+        "type": "action",
+        "description": "Trigger deletion for the newly created destination"
+      },
+      {
+        "type": "action",
+        "description": "Confirm the deletion in the UI confirmation step"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the deleted destination no longer appears in the admin destination list"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC010",
+    "title": "Log in with valid credentials",
+    "description": "A registered user can log in with valid credentials and is redirected into the authenticated experience.",
+    "category": "User Login",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user is logged in and no longer sees a login prompt"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC011",
+    "title": "View primary homepage discovery content",
+    "description": "Verifies the homepage shows core discovery elements so visitors can start browsing immediately.",
+    "category": "Homepage",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify hero carousel content is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify regional category cards are displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC012",
+    "title": "Update profile name and email",
+    "description": "An authenticated user can update their name and email from the profile page and sees a success confirmation.",
+    "category": "User Profile",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to open the user profile"
+      },
+      {
+        "type": "action",
+        "description": "Fill Test User Updated into the name field"
+      },
+      {
+        "type": "action",
+        "description": "Fill test.user.updated@example.com into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the profile update form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a profile update success confirmation is visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC013",
+    "title": "Show invalid credentials error on failed login",
+    "description": "A user who enters a valid email with an incorrect password sees an invalid-credentials error and remains unauthenticated.",
+    "category": "User Login",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill an incorrect password into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an invalid credentials error is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user remains on the login page and is not authenticated"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC014",
+    "title": "Change password with correct current password",
+    "description": "An authenticated user can change their password by providing the correct current password and sees a success confirmation.",
+    "category": "User Profile",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to open the user profile"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the current password field"
+      },
+      {
+        "type": "action",
+        "description": "Fill NewStrongPassword123! into the new password field"
+      },
+      {
+        "type": "action",
+        "description": "Fill NewStrongPassword123! into the new password confirmation field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the password change form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a password update success confirmation is visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC015",
+    "title": "Reject password change with incorrect current password",
+    "description": "An authenticated user who provides an incorrect current password cannot change their password and sees a validation error.",
+    "category": "User Profile",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to open the user profile"
+      },
+      {
+        "type": "action",
+        "description": "Fill WrongCurrentPassword! into the current password field"
+      },
+      {
+        "type": "action",
+        "description": "Fill NewStrongPassword123! into the new password field"
+      },
+      {
+        "type": "action",
+        "description": "Fill NewStrongPassword123! into the new password confirmation field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the password change form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a current-password validation error is visible"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC016",
+    "title": "Navigate from Culinary to Destinations catalog via navbar",
+    "description": "Verifies that a visitor can use the global navigation from the culinary page to reach the public destinations catalog.",
+    "category": "Culinary Page",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /culinary"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to view destinations"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the destinations catalog is displayed"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC017",
+    "title": "View Priangan map content",
+    "description": "Verifies that a visitor can open the map page and see the Priangan map content rendered.",
+    "category": "Map Page",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /map"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an embedded map or static map image is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a site header or primary navigation is displayed"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC018",
+    "title": "View Priangan culinary content",
+    "description": "Verifies that a visitor can open the culinary page and see the main culinary content sections rendered.",
+    "category": "Culinary Page",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /culinary"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify culinary content sections are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a site header or primary navigation is displayed"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC019",
+    "title": "View regional events content",
+    "description": "Verifies that a visitor can open the events page and see event listings and descriptions rendered.",
+    "category": "Events Page",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /event"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify event listings or event description sections are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a site header or primary navigation is displayed"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC020",
+    "title": "Navigate from Culinary to Homepage via navbar",
+    "description": "Verifies that a visitor can return to the homepage from the culinary page using site navigation.",
+    "category": "Culinary Page",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /culinary"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to go to the homepage"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user lands on the homepage"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC021",
+    "title": "Navigate from Events to Map page via navbar",
+    "description": "Verifies that a visitor can use the global navigation from the events page to reach the map page.",
+    "category": "Events Page",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /event"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to view the map page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the Priangan map content is displayed"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC022",
+    "title": "Navigate among static pages using navbar",
+    "description": "Verifies that a visitor can move from the map page to the events page and then to the culinary page using the navbar.",
+    "category": "Map Page",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /map"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to view the events page"
+      },
+      {
+        "type": "action",
+        "description": "Click the navigation link to view the culinary page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify culinary content sections are displayed"
+      }
+    ],
+    "priority": "Low"
+  }
+]
